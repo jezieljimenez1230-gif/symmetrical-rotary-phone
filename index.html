@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy birthday te April!</title>
+<style>
+body{margin:0;background:#ffeef5;font-family:Arial;text-align:center;overflow:hidden}
+#game{position:relative;height:100vh;width:100vw}
+.cat{position:absolute;font-size:60px;cursor:pointer;animation:bounce 1s infinite}
+.gift{position:absolute;font-size:60px;cursor:pointer}
+.balloon{position:absolute;font-size:50px;cursor:pointer}
+#text{position:absolute;top:20px;width:100%}
+
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+
+<div id="game">
+<div id="text">Follow me! 🐈</div>
+<div id="cat" class="cat">🐈</div>
+</div>
+
+<script>
+let cat=document.getElementById("cat");
+let text=document.getElementById("text");
+let game=document.getElementById("game");
+
+let stage=1, clicks=0, popped=0;
+
+setInterval(()=>{
+ if(stage!==1) return;
+ cat.style.left=Math.random()*80+"vw";
+ cat.style.top=Math.random()*70+"vh";
+},1000);
+
+cat.onclick=()=>{
+ stage=2;
+ cat.remove();
+ spawnGift();
+}
+
+function spawnGift(){
+ text.innerText="Click the gift 10x! 🎁";
+ let g=document.createElement("div");
+ g.className="gift";
+ g.innerText="🎁";
+ g.style.left="45vw";
+ g.style.top="50vh";
+
+ g.onclick=()=>{
+  clicks++;
+  if(clicks>=10){
+   g.remove();
+   spawnBalloons();
+  }
+ }
+ game.appendChild(g);
+}
+
+function spawnBalloons(){
+ text.innerText="Pop all 5 balloons! 🎈";
+ for(let i=0;i<5;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.innerText="🎈";
+  b.style.left=Math.random()*90+"vw";
+  b.style.top="100vh";
+
+  game.appendChild(b);
+
+  let rise=setInterval(()=>{
+   let t=parseFloat(b.style.top);
+   if(t<=0) clearInterval(rise);
+   else b.style.top=(t-1)+"vh";
+  },20);
+
+  b.onclick=()=>{
+   b.remove();
+   popped++;
+   if(popped>=5) finish();
+  }
+ }
+}
+
+function finish(){
+ game.innerHTML=`
+ <div style="margin-top:30vh;font-size:30px">
+ 🎉🐱 Happy Birthday! 🐱🎉<br><br>
+ 🐱🐱🐱<br><br>
+ YUMMY CAKE🎂
+ </div>`;
+}
+</script>
+
+</body>
+</html>
